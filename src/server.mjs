@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createSession, startTask, observe, execute, closeSession } from './engine.mjs';
 
 const sessions = new Map();
-const files = { '/':['index.html','text/html'], '/ui.mjs':['ui.mjs','text/javascript'], '/style.css':['style.css','text/css'] };
+const files = { '/':['rotina.html','text/html'], '/piloto':['index.html','text/html'], '/piloto/':['index.html','text/html'], '/rotina.css':['rotina.css','text/css'], '/rotina.mjs':['rotina.mjs','text/javascript'], '/agenda.mjs':['agenda.mjs','text/javascript'], '/ui.mjs':['ui.mjs','text/javascript'], '/style.css':['style.css','text/css'] };
 async function body(req) {
   if (!req.headers['content-type']?.startsWith('application/json')) throw new Error('Use JSON');
   const chunks=[];
